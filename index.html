@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KEÏTA Cheick Oumar – Mines, géologie et informatique</title>
+<meta name="description" content="Étudiant en Mines et Géologie à l’ISTAG (Bamako), formé en informatique. Cartographie ArcGIS, Python, web.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=JetBrains+Mono:wght@400&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --nuit:#0f1c24; --nuit2:#16272f; --texte:#e8eeee; --doux:#9db2b5;
+  --laterite:#c9582b; --or:#e2a93b; --eau:#2fa7a0;
+  --titre:"Bricolage Grotesque","Trebuchet MS",Arial,sans-serif;
+  --corps:"Source Sans 3","Segoe UI",Arial,sans-serif;
+  --code:"JetBrains Mono",Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--nuit);color:var(--texte);font:18px/1.65 var(--corps)}
+a{color:var(--or)}
+a:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+p{margin:0 0 14px;max-width:62ch}
+h2{font:800 clamp(1.8rem,4vw,2.5rem)/1.1 var(--titre);margin:0 0 10px}
+h3{font:600 1.25rem/1.3 var(--titre);margin:0 0 6px}
+.doux{color:var(--doux)}
+section{padding:84px 0 0}
+
+/* Haut de page */
+.top{position:relative;overflow:hidden;padding:26px 0 90px;background:
+  radial-gradient(900px 420px at 85% 10%,#1d3a40 0,transparent 70%),var(--nuit)}
+.top svg.cn{position:absolute;right:-140px;top:30px;width:820px;opacity:.55}
+.top .wrap{position:relative}
+nav{display:flex;flex-wrap:wrap;gap:6px 24px}
+nav a{color:var(--doux);text-decoration:none;font-weight:600}
+nav a:hover{color:#fff}
+.accroche{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center;margin-top:70px}
+h1{font:800 clamp(2.8rem,8.5vw,5.6rem)/.95 var(--titre);margin:0 0 22px;letter-spacing:-.02em}
+h1 span{display:block;color:var(--or)}
+.sous{font-size:1.3rem;max-width:30ch;margin-bottom:28px}
+.btn{display:inline-block;padding:13px 24px;border-radius:4px;font-weight:600;text-decoration:none;margin:0 10px 10px 0}
+.btn.plein{background:var(--laterite);color:#fff}
+.btn.plein:hover{background:#e0683a}
+.btn.vide{border:2px solid var(--doux);color:var(--texte)}
+.btn.vide:hover{border-color:var(--or);color:var(--or)}
+.fenetre{background:#0a141a;border:1px solid #27414a;border-radius:8px;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.fenetre .barre{display:flex;gap:7px;padding:11px 14px;border-bottom:1px solid #27414a}
+.fenetre .barre i{width:11px;height:11px;border-radius:50%;background:#33505a}
+.fenetre pre{margin:0;padding:18px;font:400 .86rem/1.7 var(--code);overflow-x:auto;color:#cfe0e0}
+.k{color:var(--or)}.s{color:#7fd1cb}.c{color:#6d878c}
+@media (max-width:820px){.accroche{grid-template-columns:1fr;margin-top:44px}.top svg.cn{opacity:.3}}
+
+/* Projets */
+.entete{margin-bottom:34px}
+.projet{border-top:1px solid #27414a;padding:34px 0;display:grid;grid-template-columns:230px 1fr;gap:34px}
+.projet:first-of-type{border-top:0}
+.meta .tag{display:inline-block;font-size:.92rem;font-weight:600;padding:3px 12px;border-radius:99px;margin-top:8px}
+.tag.ok{background:#12383a;color:#7fd1cb}
+.tag.pause{background:#41301a;color:var(--or)}
+.tag.formation{background:#183044;color:#8fc4ee}
+.etapes{padding-left:20px;margin:0 0 16px}
+.etapes li{margin-bottom:5px}
+.cartes{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:20px}
+figure{margin:0}
+figure img{width:100%;height:auto;display:block;border-radius:4px}
+.vide-carte{aspect-ratio:4/3;border:2px dashed #3b5964;border-radius:4px;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;color:var(--doux);font-size:.95rem}
+figcaption{font-size:.92rem;color:var(--doux);margin-top:6px}
+.extrait{margin:6px 0 16px}
+.chiffres{display:flex;flex-wrap:wrap;gap:10px 30px;margin:6px 0 16px}
+.chiffres div{border-left:3px solid var(--laterite);padding-left:12px}
+.chiffres b{display:block;font:800 1.3rem/1.2 var(--titre)}
+@media (max-width:760px){.projet{grid-template-columns:1fr;gap:10px}}
+.cartes.tel{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+.cartes.tel img{border:1px solid #27414a;border-radius:10px}
+
+/* Log de forage */
+.log{border:1px solid #27414a;border-radius:6px;overflow:hidden}
+.couche{display:grid;grid-template-columns:110px 1fr;border-top:1px solid #27414a;
+  background:repeating-linear-gradient(172deg,rgba(255,255,255,.03) 0 2px,transparent 2px 11px),var(--bg)}
+.couche:first-child{border-top:0}
+.prof{padding:20px 14px;border-right:4px solid var(--bord);font:400 .85rem/1.4 var(--code);color:var(--doux)}
+.contenu{padding:20px 24px}
+.contenu ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.contenu li{background:rgba(0,0,0,.28);border-radius:4px;padding:5px 12px;font-size:.98rem}
+.contenu li small{color:var(--doux);font-size:.85rem;margin-left:4px}
+.c1{--bg:#2a3b35;--bord:var(--eau)} .c2{--bg:#3a3326;--bord:var(--or)}
+.c3{--bg:#40291f;--bord:var(--laterite)} .c4{--bg:#1a2530;--bord:#5b7184}
+@media (max-width:640px){.couche{grid-template-columns:1fr}.prof{border-right:0;border-bottom:4px solid var(--bord);padding:10px 24px}}
+
+/* Parcours */
+.parcours{border-left:3px solid #27414a;margin-left:6px;padding-left:26px}
+.etape{position:relative;margin-bottom:28px}
+.etape::before{content:"";position:absolute;left:-35px;top:9px;width:13px;height:13px;border-radius:50%;background:var(--or)}
+.etape.prevu::before{background:var(--nuit);border:3px solid var(--doux)}
+.etape .tag{margin:4px 0 6px}
+
+footer{margin-top:90px;padding:60px 0 50px;background:var(--nuit2);border-top:4px solid var(--laterite)}
+footer h2{margin-bottom:18px}
+.liens{display:flex;flex-wrap:wrap;gap:12px 14px;margin-bottom:26px}
+small{color:var(--doux)}
+
+@media (prefers-reduced-motion:no-preference){
+  .top svg.cn path{stroke-dasharray:1800;stroke-dashoffset:1800;animation:trace 2.6s ease-out forwards}
+  .top svg.cn path:nth-child(2){animation-delay:.25s}.top svg.cn path:nth-child(3){animation-delay:.5s}
+  .top svg.cn path:nth-child(4){animation-delay:.75s}.top svg.cn path:nth-child(5){animation-delay:1s}
+  @keyframes trace{to{stroke-dashoffset:0}}
+}
+
+/* Démo IDW */
+.demo{display:grid;grid-template-columns:1.6fr 1fr;gap:28px;align-items:start}
+.demo canvas{width:100%;height:auto;aspect-ratio:5/3;display:block;border:1px solid #27414a;border-radius:6px;cursor:crosshair;background:#16272f}
+.ctrl{display:grid;gap:16px}
+.ctrl label{display:block;font-weight:600}
+.ctrl input[type=range]{width:100%;accent-color:var(--or)}
+.ctrl output{color:var(--or);font-family:var(--code);font-size:.95rem}
+.ctrl .rang{display:flex;flex-wrap:wrap;gap:8px}
+.ctrl button{font:600 .95rem var(--corps);color:var(--texte);background:transparent;border:2px solid #3b5964;border-radius:4px;padding:8px 14px;cursor:pointer}
+.ctrl button:hover{border-color:var(--or);color:var(--or)}
+.ctrl button:focus-visible,.ctrl input:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+.legende{display:flex;align-items:center;gap:10px;font-size:.9rem;color:var(--doux)}
+.legende i{flex:1;height:10px;border-radius:5px;background:linear-gradient(90deg,#c9582b,#2fa7a0)}
+@media (max-width:820px){.demo{grid-template-columns:1fr}}
+
+/* Jauge de profondeur : la page est un forage */
+.jauge{position:fixed;right:16px;top:50%;transform:translateY(-50%);height:42vh;width:8px;border-radius:4px;
+  background:linear-gradient(#2fa7a0 0 25%,#e2a93b 25% 50%,#c9582b 50% 75%,#5b7184 75%);opacity:.9;z-index:5}
+.jauge .rep{position:absolute;left:-5px;width:18px;height:4px;background:#fff;border-radius:2px;top:0}
+.jauge span{position:absolute;right:20px;top:0;transform:translateY(-50%);font:400 .8rem var(--code);color:var(--texte);background:var(--nuit);padding:2px 8px;border-radius:4px;white-space:nowrap}
+@media (max-width:760px){.jauge{display:none}}
+.cartes:not(.tel) img{cursor:zoom-in}
+.lb{position:fixed;inset:0;background:rgba(5,12,16,.93);display:none;align-items:center;justify-content:center;z-index:50;padding:20px;cursor:zoom-out}
+.lb.on{display:flex}
+.lb img{max-width:100%;max-height:100%;border-radius:6px;background:#fff}
+</style>
+</head>
+<body>
+<div class="jauge" aria-hidden="true"><div class="rep" id="rep"></div><span id="prof" style="top:0">0 m</span></div>
+
+<header class="top">
+  <svg class="cn" viewBox="0 0 760 620" fill="none" stroke="#2fa7a0" stroke-width="1.6" aria-hidden="true">
+    <path d="M60 330C80 160 260 70 420 110s300 120 290 270-170 220-330 200S40 480 60 330Z"/>
+    <path d="M120 330C135 205 270 140 410 170s240 100 230 215-140 170-265 155S105 445 120 330Z"/>
+    <path d="M185 335C195 250 285 205 395 228s175 85 165 160-105 118-190 108-195-90-185-161Z"/>
+    <path d="M250 340c8-55 75-85 150-68s112 60 104 108-70 76-128 70-134-58-126-110Z"/>
+    <path d="M315 345c5-30 45-48 90-38s62 35 56 62-42 42-76 38-76-32-70-62Z"/>
+  </svg>
+  <div class="wrap">
+    <nav aria-label="Navigation">
+      <a href="#projets">Projets</a><a href="#demo">Démo</a><a href="#competences">Compétences</a><a href="#parcours">Parcours</a><a href="#contact">Contact</a>
+    </nav>
+    <div class="accroche">
+      <div>
+        <h1>KEÏTA <span>Cheick Oumar</span></h1>
+        <p class="sous">Étudiant en Mines et Géologie. Je code pour mieux lire le sous-sol.</p>
+        <a class="btn plein" href="#projets">Voir mes projets</a>
+        <a class="btn vide" href="#contact">Me contacter</a>
+      </div>
+      <div class="fenetre" aria-hidden="true">
+        <div class="barre"><i></i><i></i><i></i></div>
+<pre><span class="c"># ma méthode</span>
+<span class="k">for</span> domaine <span class="k">in</span> [<span class="s">"géologie"</span>,
+                <span class="s">"ArcGIS"</span>,
+                <span class="s">"Python"</span>]:
+    <span class="k">print</span>(<span class="s">"j'apprends :"</span>, domaine)</pre>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section id="projets">
+  <div class="entete">
+    <h2>Projets</h2>
+    <p class="doux">Quatre travaux, à des stades différents. Chacun dit clairement où j’en suis.</p>
+  </div>
+
+  <article class="projet">
+    <div class="meta">
+      <h3>Dɛmɛ</h3>
+      <span class="tag formation">en test, accès privé</span>
+      <p class="doux" style="margin-top:8px">Application web et mobile (PWA)</p>
+    </div>
+    <div>
+      <p>Une application qui met en relation des particuliers et des prestataires de proximité au Mali, surtout à Bamako : plombier, électricien, maçon, mécanicien, menuisier, peintre en bâtiment, carreleur, jardinier et d’autres métiers.</p>
+      <p><strong>Ce qui existe déjà :</strong></p>
+      <ul class="etapes">
+        <li>Trois rôles : client, prestataire et administrateur.</li>
+        <li>Interface en trois langues : bambara, français et anglais.</li>
+        <li>Choix de la ville et du quartier dans une liste.</li>
+        <li>Application en ligne sur PythonAnywhere, en test privé par code d’accès.</li>
+        <li>Installée sur Android, avec un APK fabriqué grâce à PWABuilder.</li>
+      </ul>
+      <p><strong>Prévu :</strong> des voix en bambara sur chaque bouton, un abonnement pour les prestataires après trois mois d’essai, et le paiement par Orange Money, Moov Money et Wave.</p>
+      <p class="doux">Technologies : Python (Flask), HTML, CSS.</p>
+      <p><strong>Comment je l’ai réalisé :</strong> avec l’aide de l’intelligence artificielle. Mes bases en Python, HTML et CSS m’ont servi à comprendre ce qui se passe, à tester et à corriger sans me perdre.</p>
+      <div class="cartes tel">
+                <figure><img src="deme_accueil.png" alt="Écran d’accueil de Dɛmɛ en français : je cherche un service ou je propose mes services"><figcaption>Accueil</figcaption></figure>
+        <figure><img src="deme_bambara.png" alt="Le même écran d’accueil, en bambara"><figcaption>Version en bambara</figcaption></figure>
+        <figure><img src="deme_services.png" alt="Liste des métiers proposés : plombier, électricien, maçon, mécanicien, menuisier, peintre en bâtiment"><figcaption>Choix du service</figcaption></figure>
+        <figure><img src="deme_inscription.png" alt="Formulaire d’inscription : prénom, nom, téléphone, mot de passe, client ou prestataire"><figcaption>Inscription</figcaption></figure>
+      </div>
+    </div>
+  </article>
+
+  <article class="projet">
+    <div class="meta">
+      <h3>Prospection hydrique</h3>
+      <span class="tag formation">exercice de formation</span>
+      <p class="doux" style="margin-top:8px">ArcGIS 10.8</p>
+    </div>
+    <div>
+      <p><strong>Question :</strong> où l’eau souterraine est-elle la plus facile à trouver dans la zone étudiée ?</p>
+      <ol class="etapes">
+        <li>Projet en WGS 1984 UTM zone 30N, avec la carte géologique.</li>
+        <li>60 ouvrages importés depuis Excel (niveau d’eau, altitude, épaisseur).</li>
+        <li>Interpolation IDW du niveau piézométrique et de l’épaisseur, en trois classes.</li>
+        <li>Fractures tracées sur la carte géologique, puis carte de densité (Line Density).</li>
+        <li>Réseau hydrographique à partir d’un relief satellite (SRTM) : découpe sur la zone, Fill, direction et accumulation de l’écoulement, puis cours d’eau classés par ordre.</li>
+      </ol>
+      <p class="doux" style="margin:14px 0 0">Clique sur une carte pour l’agrandir.</p>
+      <div class="cartes">
+        <!-- Pour ta vraie carte : remplace le bloc <div class="vide-carte">...</div> par <img src="carte_piezo.png" alt="Carte piézométrique"> -->
+        <figure><img src="carte_piezo.png" alt="Carte du niveau piézométrique, classée en trois classes"><figcaption>Niveau piézométrique (trois classes)</figcaption></figure>
+        <figure><img src="carte_epaisseur.png" alt="Carte d’épaisseur des ouvrages, classée en trois classes"><figcaption>Épaisseur (trois classes, seuils 20 et 40)</figcaption></figure>
+        <figure><img src="carte_densite.png" alt="Carte de densité des fractures tracées sur la carte géologique"><figcaption>Densité de fractures</figcaption></figure>
+        <figure><img src="carte_hydro.png" alt="Réseau hydrographique par ordre de cours d’eau, sur le relief de la zone d’étude"><figcaption>Réseau hydrographique (ordres 1 à 3)</figcaption></figure>
+      </div>
+    </div>
+  </article>
+
+  <article class="projet">
+    <div class="meta">
+      <h3>Quiz en Python</h3>
+      <span class="tag ok">terminé</span>
+      <p class="doux" style="margin-top:8px">Mon premier projet</p>
+    </div>
+    <div>
+      <p>Un programme interactif en console : il crée un compte (nom, âge, mot de passe avec confirmation), pose cinq questions sur les capitales, compte les points et donne un message selon le score.</p>
+      <p><strong>Ce que j’y ai appris :</strong> les fonctions, les boucles, la validation des saisies et le calcul d’un score.</p>
+      <div class="fenetre extrait">
+<pre><span class="k">def</span> determination_de_âge():
+    âge = 0
+    <span class="k">while</span> âge == 0:
+        âge_str = <span class="k">input</span>(<span class="s">"Veuillez saisir votre âge : "</span>)
+        <span class="k">try</span>:
+            âge = <span class="k">int</span>(âge_str)
+        <span class="k">except</span> ValueError:
+            <span class="k">print</span>(<span class="s">"Veuillez saisir des chiffres !"</span>)
+    <span class="k">return</span> âge</pre>
+      </div>
+      <a href="premier_projet.py">Voir le code complet</a>
+    </div>
+  </article>
+
+  <article class="projet">
+    <div class="meta">
+      <h3>Couveuse et éleveuse solaire 12 V</h3>
+      <span class="tag pause">étude faite, réalisation en pause</span>
+      <p class="doux" style="margin-top:8px">Pour mon élevage de poules</p>
+    </div>
+    <div>
+      <p>J’ai conçu une couveuse alimentée par l’énergie solaire : caisse en bois d’un mètre isolée à la mousse, trois ampoules 12 V, deux ventilateurs, thermostat réglé à 37,5 °C et sonde au centre, au niveau des œufs.</p>
+      <div class="chiffres">
+        <div><b>63 W</b>chauffage, 3 ampoules</div>
+        <div><b>37,5 °C</b>température visée</div>
+        <div><b>58 000 à 89 500 FCFA</b>achats restants estimés</div>
+      </div>
+      <p class="doux">Une partie du matériel est déjà acquise. Le projet attend les fonds pour acheter le reste (panneau, batterie, régulateur).</p>
+      <a href="fiche_couveuse.pdf">Voir la fiche technique (PDF)</a>
+    </div>
+  </article>
+</section>
+
+
+<section id="demo">
+  <div class="entete">
+    <h2>Essaie l’interpolation IDW</h2>
+    <p class="doux">La méthode de mon exercice ArcGIS, refaite en JavaScript. Clique sur la carte pour ajouter un ouvrage avec l’épaisseur choisie.</p>
+  </div>
+  <div class="demo">
+    <canvas id="idw" width="640" height="384" role="img" aria-label="Carte d’épaisseur calculée par interpolation IDW. Cliquer ajoute un ouvrage."></canvas>
+    <div class="ctrl">
+      <div><label for="val">Épaisseur du nouvel ouvrage : <output id="valo">30 m</output></label>
+        <input id="val" type="range" min="5" max="55" value="30"></div>
+      <div><label for="puiss">Puissance : <output id="puisso">2</output></label>
+        <input id="puiss" type="range" min="1" max="4" step="0.5" value="2"></div>
+      <label><input id="classes" type="checkbox"> Trois zones (seuils 20 et 40, comme mon exercice)</label>
+      <div class="legende"><span>5 m</span><i></i><span>55 m</span></div>
+      <div class="rang">
+        <button type="button" id="alea">Ajouter un point au hasard</button>
+        <button type="button" id="init">Recommencer</button>
+        <button type="button" id="vider">Tout effacer</button>
+      </div>
+    </div>
+  </div>
+  <p class="doux" style="margin-top:14px">Démonstration simplifiée avec des points inventés : ce ne sont pas mes données.</p>
+</section>
+
+<section id="competences">
+  <div class="entete">
+    <h2>Compétences</h2>
+    <p class="doux">Un log de forage : plus on descend, plus je suis en train d’explorer.</p>
+  </div>
+  <div class="log">
+    <div class="couche c1">
+      <div class="prof">0 à 10 m<br>Surface</div>
+      <div class="contenu"><h3>Ce que je maîtrise</h3>
+        <ul><li>Excel <small>avancé</small></li><li>Word, PowerPoint, Publisher <small>bon</small></li><li>HTML et CSS <small>intermédiaire</small></li></ul></div>
+    </div>
+    <div class="couche c2">
+      <div class="prof">10 à 30 m<br>Consolidation</div>
+      <div class="contenu"><h3>Ce que je consolide</h3>
+        <ul><li>ArcGIS 10.8 <small>interpolation, densité, réseau hydrographique</small></li><li>VBA <small>notions</small></li><li>JavaScript <small>bases</small></li><li>Photoshop <small>bases, formation suivie</small></li><li>Cisco Packet Tracer <small>formation suivie</small></li></ul></div>
+    </div>
+    <div class="couche c3">
+      <div class="prof">30 à 60 m<br>Exploration</div>
+      <div class="contenu"><h3>Ce que j’explore</h3>
+        <ul><li>Python <small>bases en autodidacte, spécialisation à venir</small></li><li>Géologie appliquée <small>hydrogéologie, pétrologie</small></li></ul></div>
+    </div>
+    <div class="couche c4">
+      <div class="prof">Plus profond<br>Prévu</div>
+      <div class="contenu"><h3>Ce que je prévois</h3>
+        <ul><li>AWS <small>formation prévue</small></li></ul></div>
+    </div>
+  </div>
+  <p class="doux" style="margin-top:16px">Langues : français ; bambara, bon à l’oral et correct à l’écrit ; anglais, bases.</p>
+</section>
+
+<section id="parcours">
+  <div class="entete"><h2>Parcours</h2></div>
+  <div class="parcours">
+    <div class="etape">
+      <h3>Mines et Géologie, ISTAG (Bamako)</h3>
+      <span class="tag ok">en cours</span>
+      <p>Hydrogéologie, pétrologie, géologie du pétrole, chimie, anglais technique.</p>
+    </div>
+    <div class="etape">
+      <h3>Informatique, ExpertLab Technologie</h3>
+      <span class="tag ok">examens passés, diplôme en cours d’obtention</span>
+      <p>Word, Excel, Publisher, PowerPoint, Photoshop, HTML, CSS, Cisco Packet Tracer, VBA.</p>
+      <!-- Quand tu auras ton diplôme : ajoute ici <img src="diplome_expertlab.jpg" alt="Diplôme ExpertLab Technologie" width="320"> -->
+    </div>
+    <div class="etape prevu">
+      <h3>Spécialisation en programmation (Python)</h3>
+      <span class="tag formation">à venir</span>
+    </div>
+    <div class="etape prevu">
+      <h3>Formation AWS</h3>
+      <span class="tag formation">prévue</span>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Me contacter</h2>
+    <p>Je cherche un stage où la géologie et l’informatique se rencontrent.</p>
+    <div class="liens">
+      <a class="btn plein" href="mailto:keitacheickoumar821@gmail.com">keitacheickoumar821@gmail.com</a>
+      <a class="btn vide" href="https://wa.me/22389764316">WhatsApp : +223 89 76 43 16</a>
+    </div>
+    <small>Bamako, Mali. Portfolio mis à jour en novembre 2026.</small>
+  </div>
+</footer>
+
+
+<script>
+(function(){
+  /* Jauge de profondeur */
+  var rep=document.getElementById('rep'),prof=document.getElementById('prof'),att=false;
+  function jauge(){
+    var max=document.documentElement.scrollHeight-window.innerHeight;
+    var t=max>0?Math.min(1,Math.max(0,window.scrollY/max)):0;
+    rep.style.top=(t*100)+'%';prof.style.top=(t*100)+'%';
+    prof.textContent=Math.round(t*60)+' m';att=false;
+  }
+  window.addEventListener('scroll',function(){if(!att){att=true;requestAnimationFrame(jauge);}},{passive:true});
+  jauge();
+
+  /* Interpolation IDW */
+  var W=640,H=384,w=160,h=96;
+  var cv=document.getElementById('idw'),ctx=cv.getContext('2d');
+  var off=document.createElement('canvas');off.width=w;off.height=h;var o=off.getContext('2d');
+  var val=document.getElementById('val'),valo=document.getElementById('valo');
+  var pw=document.getElementById('puiss'),pwo=document.getElementById('puisso'),cls=document.getElementById('classes');
+  var depart=[{x:.15,y:.3,v:12},{x:.4,y:.7,v:35},{x:.55,y:.25,v:50},{x:.8,y:.6,v:22},{x:.9,y:.2,v:44},{x:.3,y:.15,v:28}];
+  var pts=depart.slice();
+  var A=[201,88,43],B=[47,167,160],C3=[[201,88,43],[226,169,59],[47,167,160]];
+  function couleur(v){
+    if(cls.checked){return v<20?C3[0]:(v<40?C3[1]:C3[2]);}
+    var t=Math.min(1,Math.max(0,(v-5)/50));
+    return [A[0]+(B[0]-A[0])*t,A[1]+(B[1]-A[1])*t,A[2]+(B[2]-A[2])*t];
+  }
+  function dessiner(){
+    var p=+pw.value,img=o.createImageData(w,h),i,j,k,q,n;
+    for(j=0;j<h;j++){for(i=0;i<w;i++){
+      var x=(i+.5)/w,y=(j+.5)/h,s=0,t=0,e=null;
+      for(k=0;k<pts.length;k++){
+        q=pts[k];var d=Math.hypot((x-q.x)*5,(y-q.y)*3);
+        if(d<1e-6){e=q.v;break;}
+        var poids=1/Math.pow(d,p);s+=poids*q.v;t+=poids;
+      }
+      var c=pts.length?couleur(e!==null?e:s/t):[22,39,47];
+      n=(j*w+i)*4;img.data[n]=c[0];img.data[n+1]=c[1];img.data[n+2]=c[2];img.data[n+3]=255;
+    }}
+    o.putImageData(img,0,0);
+    ctx.imageSmoothingEnabled=true;ctx.drawImage(off,0,0,W,H);
+    ctx.font='600 15px sans-serif';ctx.textAlign='center';
+    pts.forEach(function(q){
+      ctx.beginPath();ctx.arc(q.x*W,q.y*H,6,0,6.2832);ctx.fillStyle='#0f1c24';ctx.fill();
+      ctx.lineWidth=2;ctx.strokeStyle='#fff';ctx.stroke();
+      ctx.lineWidth=3;ctx.strokeStyle='#0f1c24';ctx.strokeText(Math.round(q.v),q.x*W,q.y*H-12);
+      ctx.fillStyle='#fff';ctx.fillText(Math.round(q.v),q.x*W,q.y*H-12);
+    });
+  }
+  cv.addEventListener('click',function(e){
+    var r=cv.getBoundingClientRect();
+    pts.push({x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height,v:+val.value});dessiner();
+  });
+  val.addEventListener('input',function(){valo.textContent=val.value+' m';});
+  pw.addEventListener('input',function(){pwo.textContent=pw.value;dessiner();});
+  cls.addEventListener('change',dessiner);
+  document.getElementById('alea').addEventListener('click',function(){
+    pts.push({x:Math.random(),y:Math.random(),v:5+Math.random()*50});dessiner();
+  });
+  document.getElementById('init').addEventListener('click',function(){pts=depart.slice();dessiner();});
+  document.getElementById('vider').addEventListener('click',function(){pts=[];dessiner();});
+  dessiner();
+})();
+</script>
+<div class="lb" id="lb" role="dialog" aria-label="Carte agrandie"><img id="lbimg" alt=""></div>
+<script>
+(function(){
+  var lb=document.getElementById('lb'),im=document.getElementById('lbimg');
+  function ouvrir(i){im.src=i.src;im.alt=i.alt;lb.classList.add('on');}
+  function fermer(){lb.classList.remove('on');}
+  document.querySelectorAll('.cartes:not(.tel) figure img').forEach(function(i){
+    i.tabIndex=0;
+    i.addEventListener('click',function(){ouvrir(i);});
+    i.addEventListener('keydown',function(e){if(e.key==='Enter'){ouvrir(i);}});
+  });
+  lb.addEventListener('click',fermer);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){fermer();}});
+})();
+</script>
+</body>
+</html>
