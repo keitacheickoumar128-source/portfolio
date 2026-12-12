@@ -6,23 +6,26 @@
 <title>KEÏTA Cheick Oumar – Mines, géologie et informatique</title>
 <meta name="description" content="Étudiant en Mines et Géologie à l’ISTAG (Bamako), formé en informatique. Cartographie ArcGIS, Python, web.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=JetBrains+Mono:wght@400&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=JetBrains+Mono:wght@400&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --nuit:#0f1c24; --nuit2:#16272f; --texte:#e8eeee; --doux:#9db2b5;
   --laterite:#c9582b; --or:#e2a93b; --eau:#2fa7a0;
-  --titre:"Bricolage Grotesque","Trebuchet MS",Arial,sans-serif;
+  --titre:"Manrope","Segoe UI",Arial,sans-serif;
   --corps:"Source Sans 3","Segoe UI",Arial,sans-serif;
   --code:"JetBrains Mono",Consolas,monospace;
 }
 *{box-sizing:border-box}
+.accroche>*,.projet>*,.demo>*,.couche>*{min-width:0}
+.fenetre{max-width:100%}
+@media (max-width:520px){.fenetre pre{font-size:.76rem;padding:14px}}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--nuit);color:var(--texte);font:18px/1.65 var(--corps)}
 a{color:var(--or)}
 a:focus-visible{outline:3px solid var(--or);outline-offset:3px}
 .wrap{max-width:1000px;margin:0 auto;padding:0 24px}
 p{margin:0 0 14px;max-width:62ch}
-h2{font:800 clamp(1.8rem,4vw,2.5rem)/1.1 var(--titre);margin:0 0 10px}
+h2{font:700 clamp(1.8rem,4vw,2.5rem)/1.1 var(--titre);margin:0 0 10px}
 h3{font:600 1.25rem/1.3 var(--titre);margin:0 0 6px}
 .doux{color:var(--doux)}
 section{padding:84px 0 0}
@@ -35,8 +38,8 @@ section{padding:84px 0 0}
 nav{display:flex;flex-wrap:wrap;gap:6px 24px}
 nav a{color:var(--doux);text-decoration:none;font-weight:600}
 nav a:hover{color:#fff}
-.accroche{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center;margin-top:70px}
-h1{font:800 clamp(2.8rem,8.5vw,5.6rem)/.95 var(--titre);margin:0 0 22px;letter-spacing:-.02em}
+.accroche{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:center;margin-top:70px}
+h1{font:700 clamp(2.4rem,8vw,5rem)/1 var(--titre);margin:0 0 22px;letter-spacing:-.03em}
 h1 span{display:block;color:var(--or)}
 .sous{font-size:1.3rem;max-width:30ch;margin-bottom:28px}
 .btn{display:inline-block;padding:13px 24px;border-radius:4px;font-weight:600;text-decoration:none;margin:0 10px 10px 0}
@@ -49,11 +52,11 @@ h1 span{display:block;color:var(--or)}
 .fenetre .barre i{width:11px;height:11px;border-radius:50%;background:#33505a}
 .fenetre pre{margin:0;padding:18px;font:400 .86rem/1.7 var(--code);overflow-x:auto;color:#cfe0e0}
 .k{color:var(--or)}.s{color:#7fd1cb}.c{color:#6d878c}
-@media (max-width:820px){.accroche{grid-template-columns:1fr;margin-top:44px}.top svg.cn{opacity:.3}}
+@media (max-width:820px){.accroche{grid-template-columns:minmax(0,1fr);margin-top:44px}.top svg.cn{opacity:.3}}
 
 /* Projets */
 .entete{margin-bottom:34px}
-.projet{border-top:1px solid #27414a;padding:34px 0;display:grid;grid-template-columns:230px 1fr;gap:34px}
+.projet{border-top:1px solid #27414a;padding:34px 0;display:grid;grid-template-columns:230px minmax(0,1fr);gap:34px}
 .projet:first-of-type{border-top:0}
 .meta .tag{display:inline-block;font-size:.92rem;font-weight:600;padding:3px 12px;border-radius:99px;margin-top:8px}
 .tag.ok{background:#12383a;color:#7fd1cb}
@@ -61,7 +64,7 @@ h1 span{display:block;color:var(--or)}
 .tag.formation{background:#183044;color:#8fc4ee}
 .etapes{padding-left:20px;margin:0 0 16px}
 .etapes li{margin-bottom:5px}
-.cartes{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:20px}
+.cartes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px;margin-top:20px}
 figure{margin:0}
 figure img{width:100%;height:auto;display:block;border-radius:4px}
 .vide-carte{aspect-ratio:4/3;border:2px dashed #3b5964;border-radius:4px;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;color:var(--doux);font-size:.95rem}
@@ -69,14 +72,14 @@ figcaption{font-size:.92rem;color:var(--doux);margin-top:6px}
 .extrait{margin:6px 0 16px}
 .chiffres{display:flex;flex-wrap:wrap;gap:10px 30px;margin:6px 0 16px}
 .chiffres div{border-left:3px solid var(--laterite);padding-left:12px}
-.chiffres b{display:block;font:800 1.3rem/1.2 var(--titre)}
-@media (max-width:760px){.projet{grid-template-columns:1fr;gap:10px}}
+.chiffres b{display:block;font:700 1.3rem/1.2 var(--titre)}
+@media (max-width:760px){.projet{grid-template-columns:minmax(0,1fr);gap:10px}}
 .cartes.tel{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
 .cartes.tel img{border:1px solid #27414a;border-radius:10px}
 
 /* Log de forage */
 .log{border:1px solid #27414a;border-radius:6px;overflow:hidden}
-.couche{display:grid;grid-template-columns:110px 1fr;border-top:1px solid #27414a;
+.couche{display:grid;grid-template-columns:110px minmax(0,1fr);border-top:1px solid #27414a;
   background:repeating-linear-gradient(172deg,rgba(255,255,255,.03) 0 2px,transparent 2px 11px),var(--bg)}
 .couche:first-child{border-top:0}
 .prof{padding:20px 14px;border-right:4px solid var(--bord);font:400 .85rem/1.4 var(--code);color:var(--doux)}
@@ -86,7 +89,7 @@ figcaption{font-size:.92rem;color:var(--doux);margin-top:6px}
 .contenu li small{color:var(--doux);font-size:.85rem;margin-left:4px}
 .c1{--bg:#2a3b35;--bord:var(--eau)} .c2{--bg:#3a3326;--bord:var(--or)}
 .c3{--bg:#40291f;--bord:var(--laterite)} .c4{--bg:#1a2530;--bord:#5b7184}
-@media (max-width:640px){.couche{grid-template-columns:1fr}.prof{border-right:0;border-bottom:4px solid var(--bord);padding:10px 24px}}
+@media (max-width:640px){.couche{grid-template-columns:minmax(0,1fr)}.prof{border-right:0;border-bottom:4px solid var(--bord);padding:10px 24px}}
 
 /* Parcours */
 .parcours{border-left:3px solid #27414a;margin-left:6px;padding-left:26px}
@@ -108,7 +111,7 @@ small{color:var(--doux)}
 }
 
 /* Démo IDW */
-.demo{display:grid;grid-template-columns:1.6fr 1fr;gap:28px;align-items:start}
+.demo{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:start}
 .demo canvas{width:100%;height:auto;aspect-ratio:5/3;display:block;border:1px solid #27414a;border-radius:6px;cursor:crosshair;background:#16272f}
 .ctrl{display:grid;gap:16px}
 .ctrl label{display:block;font-weight:600}
@@ -120,7 +123,7 @@ small{color:var(--doux)}
 .ctrl button:focus-visible,.ctrl input:focus-visible{outline:3px solid var(--or);outline-offset:3px}
 .legende{display:flex;align-items:center;gap:10px;font-size:.9rem;color:var(--doux)}
 .legende i{flex:1;height:10px;border-radius:5px;background:linear-gradient(90deg,#c9582b,#2fa7a0)}
-@media (max-width:820px){.demo{grid-template-columns:1fr}}
+@media (max-width:820px){.demo{grid-template-columns:minmax(0,1fr)}}
 
 /* Jauge de profondeur : la page est un forage */
 .jauge{position:fixed;right:16px;top:50%;transform:translateY(-50%);height:42vh;width:8px;border-radius:4px;
@@ -363,7 +366,7 @@ small{color:var(--doux)}
       <a class="btn plein" href="mailto:keitacheickoumar821@gmail.com">keitacheickoumar821@gmail.com</a>
       <a class="btn vide" href="https://wa.me/22389764316">WhatsApp : +223 89 76 43 16</a>
     </div>
-    <small>Bamako, Mali. Portfolio mis à jour en novembre 2026.</small>
+    <small>Bamako, Mali. Portfolio mis à jour en décembre 2026.</small>
   </div>
 </footer>
 
